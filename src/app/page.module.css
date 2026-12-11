@@ -1,0 +1,232 @@
+.home {
+    background-color: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    padding-top: var(--navbar-height);
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 40px;
+    max-width: 1200px;
+    min-height: calc(100vh - var(--navbar-height));
+    margin: 0 auto;
+    padding: 60px 25px;
+}
+
+.heroTexto h1 {
+    font-size: 4.2rem;
+    line-height: 1.05;
+    margin: 12px 0 20px;
+}
+
+.heroTexto h1 span,
+.subtitulo,
+.maisSobre p {
+    color: var(--green)
+}
+
+.descricao {
+    max-width: 520px;
+    margin-bottom: 32px;
+    color: var(--secondary-text);
+    font-size: 1.2rem;
+    line-height: 1.7;
+}
+
+.subtitulo,
+.recursos li {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    background-color: var(--card);
+    font-size: 0.9rem;
+}
+
+.botoes,
+.recursos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 36px;
+    padding: 0;
+    list-style: none;
+}
+
+.recursos li {
+    color: var(--secondary-text);
+}
+
+.button,
+.buttonSecundario {
+    padding: 14px 32px;
+    border: 2px solid var(--green);
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.button {
+    background-color: var(--green);
+    color: #0b0f0a;
+}
+
+.buttonSecundario,
+.maisSobre .button {
+    background-color: transparent;
+    color: var(--text);
+}
+
+.button:hover,
+.buttonSecundario:hover {
+    background-color: var(--green-hover);
+    border-color: var(--green-hover);
+    color: #0b0f0a;
+}
+
+.heroVisual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 1;
+    justify-self: center;
+}
+
+.portalCentro {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 84%;
+    height: 84%;
+    border-radius: 50%;
+    background-color: var(--background);
+}
+
+.portalIcone {
+    font-size: 7rem;
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes flutuar { 50% { transform: translateY(-14px); } }
+
+.sobre,
+.objetivo,
+.tecnologias,
+.maisSobre {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.sectionTitulo h2 {
+    font-size: 2.2rem;
+}
+
+.sobre p,
+.objetivoCard p,
+.techCard p {
+    color: var(--secondary-text);
+    line-height: 1.7;
+}
+
+.sobre p {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    border-left: 3px solid var(--green);
+    text-align: left;
+}
+
+.objetivoCard,
+.techCard {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background-color: var(--card);
+    transition: 0.3s;
+}
+
+.objetivoCard {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.techCard:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+}
+
+.icon {
+    font-size: 3rem;
+}
+
+.techGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.techIcon {
+    font-size: 2.4rem;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .heroTexto h1 {
+        font-size: 3rem;
+    }
+
+    .descricao {
+        margin-inline: auto;
+    }
+
+    .botoes,
+    .recursos {
+        justify-content: center;
+    }
+
+    .heroVisual {
+        max-width: 280px;
+        order: -1;
+    }
+
+    .techGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .objetivoCard {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .heroTexto h1 {
+        font-size: 2.3rem;
+    }
+
+    .portalIcone {
+        font-size: 5rem;
+    }
+
+    .techGrid {
+        grid-template-columns: 1fr;
+    }
+}

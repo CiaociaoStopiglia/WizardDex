@@ -1,0 +1,109 @@
+.pagina {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: calc(var(--navbar-height) + 20px) 20px 40px;
+    background-color: var(--background);
+    color: var(--text);
+    text-align: center;
+}
+
+.conteudo {
+    max-width: 520px;
+}
+
+.portal {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+}
+
+.portal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(#97ce4c, #2f5d10, #d6ff8a, #4b8a1c, #97ce4c);
+    box-shadow: 0 0 50px rgba(151, 206, 76, 0.35);
+    animation: girar 10s linear infinite;
+}
+
+.portal::after {
+    content: '';
+    position: absolute;
+    inset: 16px;
+    border-radius: 50%;
+    background-color: var (--background);
+}
+
+.portal span {
+    position: relative;
+    z-index: 1;
+    color: var(--green);
+    font-size: 4rem;
+    font-weight: 800;
+}
+
+.conteudo h1 {
+    margin: 0 0 10px;
+    font-szie: 2.2rem;
+}
+
+.conteudo h1 {
+    margin: 0 0 10px;
+    font-size: 2.2rem;
+}
+
+.conteudo p {
+    margin: 0 0 30px;
+    color: var(--secondary-text);
+    font-size: 1.1rem;
+}
+
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.botao,
+.botaoSecundario {
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.botao {
+    background-color: var(--green);
+    color: #0b0f0a;
+}
+
+.botao:hover {
+    background-color: var(--green-hover);
+    transform: translate(-2px);
+}
+
+.botaoSecundario {
+    border: 2px solid var(--border);
+    color: var(--text);
+}
+
+.botaoSecundario:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
