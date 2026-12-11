@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import styles from './Navbar.module.css';
@@ -31,7 +32,14 @@ export default function Navbar() {
         <nav className={styles.navbar}>
             <div className={styles.container}>
                 <Link href="/" className={styles.logo}>
-                    Rick&Morty<span>Dex</span>
+                    <Image
+                        src="/images/logo.png"
+                        alt="WizardDex"
+                        width={200}
+                        height={48}
+                        priority
+                        className={styles.logoImagem}
+                    />
                 </Link>
 
                 <div className={styles.links}>
@@ -45,6 +53,10 @@ export default function Navbar() {
 
                     <Link href="/favoritos" className={styles.link}>
                         Favoritos
+                    </Link>
+
+                    <Link href="/sobre" className={styles.link}>
+                        Sobre
                     </Link>
 
                     <div className={styles.tema}>

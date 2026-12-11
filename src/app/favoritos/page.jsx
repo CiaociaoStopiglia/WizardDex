@@ -3,7 +3,7 @@
 import { Spin } from 'antd';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import toast from 'react-hot-toast';
+import { toast } from 'react-toastify';
 import CharacterCard from '@/components/CharacterCard/CharacterCard';
 import CharacterModal from '@/components/CharacterModal/CharacterModal';
 import Navbar from '@/components/Navbar/Navbar';
@@ -25,7 +25,7 @@ export default function Favoritos() {
         alternarFavorito(personagem); // atualiza sessionStorage e localStorage
         setFavoritos((atuais) => atuais.filter((item) => item.id !== personagem.id)); // atualiza a tela
         setSelecionado(null);
-        toast(`${personagem.nome} saiu dos favoritos`);
+        toast.info(`${personagem.nome} saiu dos favoritos`);
     }
 
     return (

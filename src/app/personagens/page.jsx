@@ -2,7 +2,7 @@
 
 import { Pagination, Spin } from 'antd';
 import { useEffect, useState } from 'react';
-import toast from 'react-hot-toast';
+import { toast } from 'react-toastify';
 import CharacterCard from '@/components/CharacterCard/CharacterCard';
 import CharacterModal from '@/components/CharacterModal/CharacterModal';
 import Navbar from '@/components/Navbar/Navbar';
@@ -20,7 +20,7 @@ export default function Personagens() {
 
     async function carregarPagina(numeroDaPagina) {
         setCarregando(true);
-        toast.loading('Carregando Personagens', { id: 'personagens' });
+        const avisoId = toast.loading('Carregando personagens...');
 
         try {
             const resultado = await buscarPersonagens(numeroDaPagina);
@@ -30,16 +30,27 @@ export default function Personagens() {
             setPagina(numeroDaPagina);
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            toast.success('Personagens carregados!', { id: 'personagens' });
+            toast.update(avisoId, {
+                render: 'Personagens carregados!',
+                type: 'success',
+                isLoading: false,
+                autoClose: 2000,
+            });
         } catch (erro) {
             console.error('Erro ao buscar personagens:', erro);
-            toast.error('Erro ao carregar personagens.', { id: 'personagens' });
+
+            toast.update(avisoId, {
+                render: 'Erro ao carregar personagens.',
+                type: 'error',
+                isLoading: false,
+                autoClose: 3000,
+            });
         } finally {
             setCarregando(false);
         }
     }
 
-    // biome-ignore lint/correctness/useExhaustiveDependencies: carrega só na primeira vez que a página abre
+    // Carrega só na primeira vez que a página abre
     useEffect(() => {
         setFavoritos(getIdsFavoritos());
         carregarPagina(1);
@@ -52,7 +63,7 @@ export default function Personagens() {
         if (novos.includes(personagem.id)) {
             toast.success(`${personagem.nome} foi para os favoritos ⭐`);
         } else {
-            toast(`${personagem.nome} saiu dos favoritos`);
+            toast.info(`${personagem.nome} saiu dos favoritos`);
         }
     }
 
@@ -61,7 +72,7 @@ export default function Personagens() {
             <Navbar />
 
             <section className={styles.cabecalho}>
-                <p className={styles.subtitulo}>O multiverso</p>
+                <p className={styles.subtitulo}>O mundo mágico</p>
                 <h1>Personagens</h1>
                 <p className={styles.descricao}>
                     Clique em um card para ver os detalhes e na estrela para favoritar.

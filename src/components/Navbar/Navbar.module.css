@@ -19,15 +19,15 @@
 }
 
 .logo {
+    display: flex;
+    align-items: center;
     margin-right: auto;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--text);
-    text-decoration: none;
 }
 
-.logo span {
-    color: var(--destaque);
+.logoImagem {
+    height: 48px;
+    width: auto;
+    border-radius: 8px;
 }
 
 .links {
@@ -80,8 +80,8 @@
         padding: 0 16px;
     }
 
-    .logo {
-        font-size: 1.2rem;
+    .logoImagem {
+        height: 36px;
     }
 
     .links {

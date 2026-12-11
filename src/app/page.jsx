@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import styles from './page.module.css';
 import Navbar from '@/components/Navbar/Navbar';
@@ -39,10 +40,14 @@ export default function Home() {
                 </div>
 
                 <div className={styles.heroVisual}>
-                    <div className={styles.portalAnel}></div>
-                    <div className={styles.portalCentro}>
-                        <span className={styles.portalIcone}>🧙</span>
-                    </div>
+                    <Image
+                        src="/images/castelo.png"
+                        alt="Castelo de Hogwarts sob a lua"
+                        fill
+                        priority
+                        sizes="(max-width: 900px) 280px, 440px"
+                        className={styles.banner}
+                    />
                 </div>
             </section>
 

@@ -16,6 +16,27 @@ const ESPECIE = {
     cat: 'Gato',
 };
 const GENERO = { male: 'Masculino', female: 'Feminino' };
+const CORES = {
+    green: 'Verde',
+    black: 'Preto',
+    brown: 'Castanho',
+    blue: 'Azul',
+    grey: 'Cinza',
+    gray: 'Cinza',
+    hazel: 'Avelã',
+    red: 'Ruivo',
+    blonde: 'Loiro',
+    blond: 'Loiro',
+    white: 'Branco',
+    silver: 'Prateado',
+    dark: 'Escuro',
+    yellow: 'Amarelo',
+    pale: 'Claro',
+    scarlet: 'Escarlate',
+    bald: 'Careca',
+    ginger: 'Ruivo',
+    'pale, silvery': 'Prateado claro',
+};
 const ANCESTRALIDADE = {
     'half-blood': 'Mestiço',
     'pure-blood': 'Sangue-puro',
@@ -53,6 +74,8 @@ function normalizarPersonagem (personagem) {
             { rotulo: 'Espécie', valor: traduzir(ESPECIE, personagem.species) },
             { rotulo: 'Gênero', valor: traduzir(GENERO, personagem.gender) },
             { rotulo: 'Nascimento', valor: personagem.dateOfBirth },
+            { rotulo: 'Cor dos olhos', valor: traduzir(CORES, personagem.eyeColour) },
+            { rotulo: 'Cor do cabelo', valor: traduzir(CORES, personagem.hairColour) },
             { rotulo: 'Ancestralidade', valor: traduzir(ANCESTRALIDADE, personagem.ancestry) },
             { rotulo: 'Varinha', valor: formatarVarinha(personagem.wand) },
             { rotulo: 'Patrono', valor: personagem.patronus },
