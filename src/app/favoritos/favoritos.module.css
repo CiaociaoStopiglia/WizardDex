@@ -1,0 +1,94 @@
+.pagina {
+    min-height: 100vh;
+    padding: calc(var(--navbar-height) + 40px) 25px 60px;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.cabecalho {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.subtitulo {
+    color: var(--green);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.cabecalho h1 {
+    margin: 8px 0;
+    font-size: 3rem;
+}
+
+.descricao {
+    color: var(--secondary-text);
+}
+
+.carregando {
+    display: flex;
+    justify-content: center;
+    padding: 80px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.vazio {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 50px 30px;
+    text-align: center;
+    background-color: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 18px;
+}
+
+.vazioIcone {
+    display: block;
+    font-size: 1.5rem;
+}
+
+.vazio h2 {
+    margin: 10px 0;
+    font-size: 1.4rem
+}
+
+.vazio p {
+    color: var(--secondary-text);
+    margin-bottom: 25px;
+}
+
+.botao {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 50px;
+    background-color: var(--green);
+    color: #0b0f0a;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background-color: var(--green-hover);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+    .pagina {
+        padding: calc(var(--navbar-height) + 25px) 16px 40px;
+    }
+
+    .cabecalho h1 {
+        font-size: 2.2rem;
+    }
+}
