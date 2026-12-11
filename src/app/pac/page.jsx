@@ -1,132 +1,122 @@
-'use client';
+import Link from 'next/link';
+import styles from '../page.module.css';
+import Navbar from '@/components/Navbar/Navbar';
 
-import { Card, Pagination, Spin } from 'antd';
-import axios from 'axios';
-import { Users } from 'lucide-react';
-import Image from 'next/image';
-import { useEffect, useState } from 'react';
-import toast from 'react-hot-toast';
-
-function ImagemPersonagem({ src, alt }) {
-    const [carregando, setCarregando] = useState(true);
-    const [erro, setErro] = useState(false);
-
+export default function Home() {
     return (
-        <div className="relative flex h-[280px] w-full items-center justify-center bg-gray-100">
-            {carregando && (
-                <div className="absolute inset-0 z-10 flex items-center justify-center">
-                    <Spin size="large" />
+        <main className={styles.home}>
+            <Navbar />
+
+            <section className={styles.hero}>
+                <div className={styles.heroTexto}>
+                    <p className={styles.subtitulo}>🛸 Bem-vindo à</p>
+
+                    <h1>
+                        Rick&Morty<span>Dex</span>
+                    </h1>
+
+                    <p className={styles.descricao}>
+                        Atravesse o portal e explore o multiverso de Rick and Morty:
+                        personagens, espécies, status e muito mais. Salve seus
+                        favoritos e leve-os com você.
+                    </p>
+
+                    <div className={styles.botoes}>
+                        <Link href="/personagens" className={styles.button}>
+                            Explorar personagens
+                        </Link>
+
+                        <Link href="/favoritos" className={styles.buttonSecundario}>
+                            Meus favoritos ⭐
+                        </Link>
+                    </div>
+
+                    <ul className={styles.recursos}>
+                        <li>⭐ Favoritos salvos no navegador</li>
+                        <li>🌗 Tema claro e escuro</li>
+                        <li>🔌 Dados de uma API pública</li>
+                    </ul>
                 </div>
-            )}
 
-            {erro ? (
-                <div className="flex h-full w-full items-center justify-center">
-                    <Spin size="large" />
+                <div className={styles.heroVisual}>
+                    <div className={styles.portalAnel}></div>
+                    <div className={styles.portalCentro}>
+                        <span className={styles.portalIcone}>🛸</span>
+                    </div>
                 </div>
-            ) : (
-                <Image
-                    src={src}
-                    alt={alt}
-                    width={280}
-                    height={280}
-                    unoptimized
-                    className={`h-[280px] w-full object-cover ${
-                        carregando ? 'opacity-0' : 'opacity-100'
-                    }`}
-                    onLoad={() => setCarregando(false)}
-                    onError={() => {
-                        setCarregando(false);
-                        setErro(true);
-                    }}
-                />
-            )}
-        </div>
-    );
-}
+            </section>
 
-export default function page() {
-    const [personagens, setPersonagens] = useState([]);
-    const [totalDePaginas, setTotalDePaginas] = useState(0);
-    const [pagina, setPagina] = useState(1);
-    const [carregando, setCarregando] = useState(false);
-
-    const buscarPersonagens = async (numeroDaPagina) => {
-        setCarregando(true);
-        toast.loading('Carregando personagens...', {
-            id: 'personagens',
-        });
-
-        try {
-            const { data } = await axios.get(
-                `https://rickandmortyapi.com/api/character?page=${numeroDaPagina}`
-            );
-
-            setPersonagens(data.results);
-            setTotalDePaginas(data.info.pages);
-            setPagina(numeroDaPagina);
-
-            toast.success('Personagens carregados', {
-                id: 'personagens',
-            });
-        } catch (error) {
-            console.error(
-                `Erro de busca e carregamento da API: ${error}`
-            );
-
-            toast.error('Erro ao carregar personagens.', {
-                id: 'personagens',
-            });
-        } finally {
-            setCarregando(false);
-        }
-    };
-
-    useEffect(() => {
-        buscarPersonagens(1);
-    }, []);
-
-    return (
-        <div className="flex min-h-screen flex-col p-6">
-            <header className="mb-6 flex flex-col items-center gap-4 sm:flex-row sm:justify-between sm:pr-10">
-                <h1 className="flex items-center gap-2 text-2xl font-bold sm:text-4xl">
-                    <Users />
-                    Personagens
-                </h1>
-
-                <Pagination
-                    simple
-                    current={pagina}
-                    pageSize={1}
-                    total={totalDePaginas}
-                    onChange={buscarPersonagens}
-                />
-            </header>
-
-            {carregando ? (
-                <div className="flex flex-1 items-center justify-center">
-                    <Spin size="large" />
+            <section className={styles.sobre}>
+                <div className={styles.sectionTitulo}>
+                    <h2>Sobre a Rick&MortyDex</h2>
                 </div>
-            ) : (
-                <div className="flex flex-wrap items-center justify-center gap-6">
-                    {personagens.map((personagem) => (
-                        <Card
-                            key={personagem.id}
-                            className="w-full max-w-70 overflow-hidden shadow-lg transition-transform hover:scale-105"
-                            cover={
-                                <ImagemPersonagem
-                                    src={personagem.image}
-                                    alt={personagem.name}
-                                />
-                            }
-                        >
-                            <Card.Meta
-                                title={personagem.name}
-                                description={`${personagem.status} - ${personagem.species}`}
-                            />
-                        </Card>
-                    ))}
+
+                <p>
+                    A Rick&MortyDex é uma enciclopédia digital criada para reunir
+                    informações dos personagens de Rick and Morty em um só lugar. A
+                    aplicação consome a API pública The Rick and Morty API e transforma
+                    seus dados em uma experiência visual simples, moderna e intuitiva.
+                </p>
+            </section>
+
+            <section className={styles.objetivo}>
+                <div className={styles.objetivoCard}>
+                    <div className={styles.icon}>⭐</div>
+
+                    <div>
+                        <h2>Nosso objetivo</h2>
+
+                        <p>
+                            Facilitar a exploração do multiverso através de uma interface
+                            organizada, permitindo que os usuários encontrem rapidamente
+                            seus personagens, marquem os favoritos e escolham entre o tema
+                            claro e o escuro, com a preferência salva para as próximas visitas.
+                        </p>
+                    </div>
                 </div>
-            )}
-        </div>
+            </section>
+
+            <section className={styles.tecnologias}>
+                <div className={styles.sectionTitulo}>
+                    <h2>Tecnologias utilizadas</h2>
+                </div>
+
+                <div className={styles.techGrid}>
+                    <div className={styles.techCard}>
+                        <div className={styles.techIcon}>▲</div>
+                        <h3>Next.js</h3>
+                        <p>Framework React utilizado para construir a aplicação e suas rotas.</p>
+                    </div>
+
+                    <div className={styles.techCard}>
+                        <div className={styles.techIcon}>⚡</div>
+                        <h3>Axios</h3>
+                        <p>Utilizado para realizar as requisições à API de personagens.</p>
+                    </div>
+
+                    <div className={styles.techCard}>
+                        <div className={styles.techIcon}>🐜</div>
+                        <h3>Ant Design</h3>
+                        <p>Biblioteca de componentes usada nos cards, paginação e carregamento.</p>
+                    </div>
+
+                    <div className={styles.techCard}>
+                        <div className={styles.techIcon}>🔔</div>
+                        <h3>React Hot Toast</h3>
+                        <p>Utilizado para exibir notificações e mensagens de forma interativa.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section className={styles.maisSobre}>
+                <p>Já tem seus personagens preferidos?</p>
+
+                <h2>Veja quem você salvou nos favoritos.</h2>
+
+                <Link href="/favoritos" className={styles.button}>
+                    Meus favoritos ⭐
+                </Link>
+            </section>
+        </main>
     );
 }

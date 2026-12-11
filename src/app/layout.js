@@ -1,20 +1,22 @@
-import React from 'react';
-import './globals.css';
+import { cookies } from 'next/headers';
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 import { Toaster } from 'react-hot-toast';
+import './globals.css';
 
 export const metadata = {
-    title: 'FrontEnd - Codeverse',
-    description: 'Template do Codeverse',
+    title: 'Rick&MortyDex',
+    description: 'Enciclopédia de personagens de Rick and Morty',
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+    const cookieStore = await cookies();
+    const tema = cookieStore.get('theme')?.value === 'light' ? 'light' : 'dark';
+
     return (
-        <html lang="pt-BR">
-            <body className="min-h-screen bg-linear-to-bl from-lime-300 to-purple-400 antialiased">
-                <AntdRegistry>{children}</AntdRegistry>
-                <Toaster />
-            </body>
-        </html>
+      <html lang="pt-BR" data-theme={tema}>
+        <body className="antialiased">
+          <AntdRegistry>{children}</AntdRegistry>
+        </body>
+      </html>
     );
 }

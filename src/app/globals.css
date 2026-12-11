@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+:root {
+    --background: #0b0f0a;
+    --text: #e8f5dc;
+    --card: #141c12;
+    --secondary-text: #b9c7ae;
+    --border: rgba(151, 206, 76, 0.5);
+    --navbar-height: 60px;
+    --title: #ffffff;
+    --green: #97ce4c;
+    --green-hover: #7fbf3c;
+}
+
+[data-theme="light"] {
+    --background: #f6fbef;
+    --text: #1d2618;
+    --card: #ffffff;
+    --secondary-text: #4a5b3c;
+    --border: rgba(90, 140, 40, 0.35);
+    --title: #ffffff;
+    --green: #5f9a22;
+    --green-hover: #4a7b1a;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -8,4 +31,13 @@ html,
 body {
     margin: 0;
     padding: 0;
+    background-color: var(--background);
+    color: var(--text);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+@media (max-width: 480px) {
+    :root {
+        --navbar-height: 65px;
+    }
 }
