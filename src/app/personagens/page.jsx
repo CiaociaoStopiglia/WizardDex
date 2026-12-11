@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import CharacterCard from '@/components/CharacterCard/CharacterCard';
 import CharacterModal from '@/components/CharacterModal/CharacterModal';
 import Navbar from '@/components/Navbar/Navbar';
-import { buscarPersonagens } from '@/services/api';
+import { buscarPersonagens } from '@/utils/api';
 import { alternarFavorito, getIdsFavoritos } from '@/utils/storage';
 import styles from './personagens.module.css';
 

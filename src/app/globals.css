@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
+/* Tema escuro (padrão) */
 :root {
-    --background: #0b0f0a;
-    --text: #e8f5dc;
-    --card: #141c12;
-    --secondary-text: #b9c7ae;
-    --border: rgba(151, 206, 76, 0.5);
-    --navbar-height: 60px;
+    --background: #0e0b14;
+    --text: #efe6d8;
+    --card: #17121f;
+    --secondary-text: #bdb3c7;
+    --border: rgba(201, 162, 39, 0.2);
+    --navbar-height: 76px;
     --title: #ffffff;
-    --green: #97ce4c;
-    --green-hover: #7fbf3c;
+    --destaque: #c9a227;
+    --destaque-hover: #a8861c;
 }
 
+/* Tema claro */
 [data-theme="light"] {
-    --background: #f6fbef;
-    --text: #1d2618;
+    --background: #faf6ee;
+    --text: #221b2b;
     --card: #ffffff;
-    --secondary-text: #4a5b3c;
-    --border: rgba(90, 140, 40, 0.35);
+    --secondary-text: #554b60;
+    --border: rgba(138, 106, 18, 0.35);
     --title: #ffffff;
-    --green: #5f9a22;
-    --green-hover: #4a7b1a;
+    --destaque: #8a6a12;
+    --destaque-hover: #6f550e;
 }
 
 * {
@@ -38,6 +40,24 @@ body {
 
 @media (max-width: 480px) {
     :root {
-        --navbar-height: 65px;
+        --navbar-height: 64px;
     }
+}
+
+/* Paginação do Ant Design seguindo o tema */
+.ant-pagination .ant-pagination-item a,
+.ant-pagination .ant-pagination-prev .ant-pagination-item-link,
+.ant-pagination .ant-pagination-next .ant-pagination-item-link,
+.ant-pagination .ant-pagination-jump-prev .ant-pagination-item-ellipsis,
+.ant-pagination .ant-pagination-jump-next .ant-pagination-item-ellipsis {
+    color: var(--text);
+}
+
+.ant-pagination .ant-pagination-item-active {
+    background-color: var(--destaque);
+    border-color: var(--destaque);
+}
+
+.ant-pagination .ant-pagination-item-active a {
+    color: #0e0b14;
 }

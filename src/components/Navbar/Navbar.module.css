@@ -27,7 +27,7 @@
 }
 
 .logo span {
-    color: var(--green);
+    color: var(--destaque);
 }
 
 .links {
@@ -46,8 +46,8 @@
 }
 
 .link:hover {
-    color: var(--green);
-    border-bottom-color: var(--green);
+    color: var(--destaque);
+    border-bottom-color: var(--destaque);
 }
 
 .tema {

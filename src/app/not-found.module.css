@@ -45,7 +45,7 @@
 .portal span {
     position: relative;
     z-index: 1;
-    color: var(--green);
+    color: var(--destaque);
     font-size: 4rem;
     font-weight: 800;
 }
@@ -83,12 +83,12 @@
 }
 
 .botao {
-    background-color: var(--green);
+    background-color: var(--destaque);
     color: #0b0f0a;
 }
 
 .botao:hover {
-    background-color: var(--green-hover);
+    background-color: var(--destaque-hover);
     transform: translate(-2px);
 }
 
@@ -98,8 +98,8 @@
 }
 
 .botaoSecundario:hover {
-    border-color: var(--green);
-    color: var(--green);
+    border-color: var(--destaque);
+    color: var(--destaque);
 }
 
 @keyframes girar {

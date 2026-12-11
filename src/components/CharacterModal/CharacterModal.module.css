@@ -41,7 +41,7 @@
 }
 
 .fechar:hover {
-    color: var(--green);
+    color: var(--destaque);
 }
 
 .imagemContainer {
@@ -51,7 +51,7 @@
     height: 280px;
     overflow: hidden;
     border-radius: 14px;
-    border: 3px solid var(--green);
+    border: 3px solid var(--destaque);
 }
 
 .imagem {
@@ -73,7 +73,7 @@
 
 .conteudo h2 {
     margin: 0 0 20px;
-    color: var(--green);
+    color: var(--destaque);
     font-size: 2rem;
 }
 
@@ -90,7 +90,7 @@
 .botaoFavoritar {
     margin-top: 12px;
     padding: 12px 24px;
-    border: 2px solid var(--green);
+    border: 2px solid var(--destaque);
     border-radius: 50px;
     background: transparent;
     color: var(--text);
@@ -101,7 +101,7 @@
 }
 
 .botaoFavoritar:hover {
-    background-color: var(--green);
+    background-color: var(--destaque);
     color: #0b0f0a;
 }
 

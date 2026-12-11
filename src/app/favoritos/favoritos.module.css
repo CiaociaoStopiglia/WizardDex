@@ -12,7 +12,7 @@
 }
 
 .subtitulo {
-    color: var(--green);
+    color: var(--destaque);
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -71,7 +71,7 @@
     display: inline-block;
     padding: 12px 30px;
     border-radius: 50px;
-    background-color: var(--green);
+    background-color: var(--destaque);
     color: #0b0f0a;
     font-weight: 700;
     text-decoration: none;
@@ -79,7 +79,7 @@
 }
 
 .botao:hover {
-    background-color: var(--green-hover);
+    background-color: var(--destaque-hover);
     transform: translateY(-2px);
 }
 

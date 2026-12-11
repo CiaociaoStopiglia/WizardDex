@@ -16,8 +16,9 @@ export default function Home() {
                     </h1>
 
                     <p className={styles.descricao}>
-                        Atravesse o portal e explore o multiverso de Rick and Morty: personagens,
-                        espécies, status e muito mais. Salve seus favoritos e leve-os com você.
+                        Atravesse os portões de Hogwarts e explore o universo mágico de Harry
+                        Potter: personagens, casas, feitiços e muito mais. Salve seus favoritos e
+                        leve-os com você.
                     </p>
 
                     <div className={styles.botoes}>
@@ -51,10 +52,10 @@ export default function Home() {
                 </div>
 
                 <p>
-                    A WizardDex é uma enciclopédia digital criada para reunir informações dos
-                    personagens de Rick and Morty em um só lugar. A aplicação consome a API pública
-                    The Rick and Morty API e transforma seus dados em uma experiência visual
-                    simples, moderna e intuitiva.
+                    A WizardDex é uma enciclopédia digital criada para reunir informações do
+                    universo de Harry Potter em um só lugar. A aplicação organiza dados sobre
+                    personagens, casas, feitiços e criaturas mágicas, transformando tudo em uma
+                    experiência visual simples, moderna e intuitiva.
                 </p>
             </section>
 
@@ -66,10 +67,11 @@ export default function Home() {
                         <h2>Nosso Objetivo</h2>
 
                         <p>
-                            Facilitar a exploração do multiverso através de uma interface
+                            Facilitar a exploração do universo mágico através de uma interface
                             organizada, permitindo que os usuários encontrem rapidamente seus
-                            personagens, marquem os favoritos e escolham entre o tema claro e o
-                            escuro, com a preferência salva para as próximas visitas.
+                            personagens favoritos, descubram informações sobre Hogwarts e suas
+                            casas, salvem seus favoritos e escolham entre o tema claro e o escuro,
+                            com a preferência salva para as próximas visitas.
                         </p>
                     </div>
                 </div>
@@ -96,8 +98,7 @@ export default function Home() {
                     <div className={styles.techCard}>
                         <div className={styles.techIcon}>🐜</div>
                         <h3>Ant Design</h3>
-                        <p>Biblioteca de componentes usada nos cards, paginação e carregamento.
-                        </p>
+                        <p>Biblioteca de componentes usada nos cards, paginação e carregamento.</p>
                     </div>
 
                     <div className={styles.techCard}>
@@ -111,7 +112,7 @@ export default function Home() {
             <section className={styles.maisSobre}>
                 <p>Já tem seus personagens preferidos?</p>
 
-                <h2> Veja quem você salvou nos favoitos</h2>
+                <h2> Veja quem você salvou nos favoritos</h2>
 
                 <Link href="/favoritos" className={styles.button}>
                     Ver Favoritos

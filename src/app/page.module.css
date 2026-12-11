@@ -25,7 +25,7 @@
 .heroTexto h1 span,
 .subtitulo,
 .maisSobre p {
-    color: var(--green)
+    color: var(--destaque)
 }
 
 .descricao {
@@ -62,8 +62,9 @@
 
 .button,
 .buttonSecundario {
+    display: inline-block;
     padding: 14px 32px;
-    border: 2px solid var(--green);
+    border: 2px solid var(--destaque);
     border-radius: 50px;
     font-weight: 700;
     text-decoration: none;
@@ -71,8 +72,12 @@
 }
 
 .button {
-    background-color: var(--green);
-    color: #0b0f0a;
+    background-color: var(--destaque);
+    color: #fff;
+}
+
+:global([data-theme="light"]) .button {
+    color: #0e0b14;
 }
 
 .buttonSecundario,
@@ -81,10 +86,14 @@
     color: var(--text);
 }
 
+.maisSobre .button {
+    margin-top: 24px;
+}
+
 .button:hover,
 .buttonSecundario:hover {
-    background-color: var(--green-hover);
-    border-color: var(--green-hover);
+    background-color: var(--destaque-hover);
+    border-color: var(--destaque-hover);
     color: #0b0f0a;
 }
 
@@ -141,7 +150,7 @@
     max-width: 780px;
     margin: 0 auto;
     padding: 20px 30px;
-    border-left: 3px solid var(--green);
+    border-left: 3px solid var(--destaque);
     text-align: left;
 }
 
@@ -165,7 +174,7 @@
 
 .techCard:hover {
     transform: translateY(-4px);
-    border-color: var(--green);
+    border-color: var(--destaque);
 }
 
 .icon {

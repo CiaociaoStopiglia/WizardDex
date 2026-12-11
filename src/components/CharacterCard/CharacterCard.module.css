@@ -9,7 +9,7 @@
 
 .card:hover {
     transform: translateY(-4px);
-    border-color: var(--green);
+    border-color: var(--destaque);
     box-shadow: 0 10px 30px rgba(151, 206, 76, 0.15);
 }
 
@@ -63,7 +63,7 @@
 }
 
 .conteudo strong {
-    color: var(--green);
+    color: var(--destaque);
 }
 
 .botaoFavorito {
@@ -87,10 +87,10 @@
 
 .botaoFavorito:hover {
     transform: scale(1.12);
-    border-color: var(--green);
+    border-color: var(--destaque);
 }
 
 .botaoFavorito.ativo {
-    border-color: var(--green);
+    border-color: var(--destaque);
     background-color: rgba(11, 15, 10, 0.85);
 }
